@@ -10,7 +10,7 @@ def filter_logs(logs, level):
     filtered = []
     for log in logs:
         for i in range(level_index, len(levels)):
-            if f"[{levels[i]}]" in log:
+            if log.startswith(f"[{levels[i]}]"):
                 filtered.append(log)
                 break
     return filtered
